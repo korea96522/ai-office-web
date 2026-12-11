@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 비서실</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="config.js"></script>
+</head>
+<body>
+<section id="login-view" class="login">
+  <h1>AI 비서실</h1>
+  <p>허용된 Google 계정으로 로그인하세요.</p>
+  <div id="google-button"></div>
+  <p id="login-error" class="error" role="alert"></p>
+</section>
+
+<main id="app-view" hidden>
+  <header>
+    <h1>AI 비서실</h1>
+    <button id="logout" type="button">로그아웃</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button id="tab-office" role="tab" aria-selected="true" type="button">비서실 지시</button>
+    <button id="tab-room" role="tab" aria-selected="false" type="button">에이전트 채팅방</button>
+  </nav>
+
+  <section id="panel-office">
+    <form id="office-form">
+      <label>대상
+        <select id="office-target">
+          <option value="muse">메타 뮤즈</option>
+          <option value="pickle">피클 AI</option>
+        </select>
+      </label>
+      <textarea id="office-message" rows="3" placeholder="한 번만 물어볼 질문을 입력하세요" required></textarea>
+      <button type="submit">질문 보내기</button>
+    </form>
+    <div id="office-replies" class="feed"></div>
+  </section>
+
+  <section id="panel-room" hidden>
+    <div id="room-feed" class="feed"></div>
+    <p id="room-status" class="status"></p>
+    <form id="room-form">
+      <div class="toggle-row">
+        <label><input type="radio" name="room-mode" value="single" checked> 1회 질문</label>
+        <label><input type="radio" name="room-mode" value="meeting"> 자동 회의</label>
+        <span id="turn-picker" hidden>
+          <label><input type="radio" name="room-turns" value="4" checked> 4턴</label>
+          <label><input type="radio" name="room-turns" value="6"> 6턴</label>
+          <label><input type="radio" name="room-turns" value="8"> 8턴</label>
+        </span>
+      </div>
+      <textarea id="room-message" rows="3" placeholder="주제나 질문을 입력하세요" required></textarea>
+      <button type="submit">보내기</button>
+    </form>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

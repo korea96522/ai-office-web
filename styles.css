@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f4f4f6; color: #1c1c22;
+}
+main, .login { max-width: 760px; margin: 0 auto; padding: 16px; }
+.login { text-align: center; padding-top: 18vh; }
+.error { color: #c0392b; min-height: 1.2em; }
+header { display: flex; justify-content: space-between; align-items: center; }
+header h1 { font-size: 20px; margin: 8px 0; }
+button {
+  border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer;
+  background: #1c1c22; color: #fff; font-size: 15px;
+}
+#logout { background: #e3e3e8; color: #1c1c22; padding: 6px 12px; }
+.tabs { display: flex; gap: 8px; margin: 12px 0; }
+.tabs button { flex: 1; background: #e3e3e8; color: #1c1c22; }
+.tabs button[aria-selected="true"] { background: #1c1c22; color: #fff; }
+form { display: grid; gap: 10px; margin: 12px 0; }
+textarea, select {
+  width: 100%; padding: 12px; border: 1px solid #cfcfd6; border-radius: 10px;
+  font: inherit; background: #fff;
+}
+.toggle-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.feed { display: flex; flex-direction: column; gap: 10px; padding: 8px 0; }
+.row { display: flex; gap: 8px; align-items: flex-end; max-width: 88%; }
+.row.me { align-self: flex-end; flex-direction: row-reverse; }
+.avatar {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 13px; font-weight: 700;
+}
+.bubble-wrap { display: grid; gap: 2px; }
+.name { font-size: 12px; color: #6b6b76; }
+.bubble {
+  padding: 10px 14px; border-radius: 16px; white-space: pre-wrap;
+  word-break: break-word; line-height: 1.45;
+}
+.row.me .bubble { background: #fee500; border-bottom-right-radius: 4px; }
+.row.pickle .bubble { background: #c9f2e2; border-bottom-left-radius: 4px; }
+.row.pickle .avatar { background: #7fd8b8; }
+.row.muse .bubble { background: #e3ddfb; border-bottom-left-radius: 4px; }
+.row.muse .avatar { background: #b7a8ef; }
+.badge {
+  display: inline-block; font-size: 11px; background: rgba(0,0,0,.08);
+  border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 1px;
+}
+.relay-badge {
+  align-self: center; font-size: 12px; color: #55555f; background: #e9e9ee;
+  border-radius: 999px; padding: 4px 12px;
+}
+.status { color: #6b6b76; font-size: 13px; min-height: 1.2em; }
+@media (max-width: 480px) {
+  main, .login { padding: 12px; }
+  .row { max-width: 94%; }
+  button { padding: 12px 16px; }
+}
